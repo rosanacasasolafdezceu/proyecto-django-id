@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Titulo base reutilizable por las plantillas hijas. -->
+  {% block title %}<title>Análisis de I+D e innovación en Europa</title>{% endblock %}
+
+  <!-- Hoja de estilos principal del proyecto. -->
+  {% block main_css %}
+    <link rel="stylesheet" href="{% static './css/main.css' %}">
+  {% endblock %}
+</head>
+
+<body>
+  <!-- Encabezado comun del sitio. -->
+  <h1>Análisis de I+D e innovación en Europa</h1>
+
+  <!-- Navegacion principal, reemplazable si una vista lo necesita. -->
+  {% block navbar %}
+    {% include 'navbar.html' with brand_name=brand_name %}
+  {% endblock %}
+
+  <!-- Contenido especifico que sobrescriben las plantillas hijas. -->
+  {% block content %}{% endblock %}
+
+  <!-- Pie opcional para contenido adicional. -->
+  {% block footer %}{% endblock %}
+
+  <!-- Punto de extension para scripts de cada pagina. -->
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

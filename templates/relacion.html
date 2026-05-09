@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 1200px; margin: 40px auto; padding: 30px;">
+
+    <!-- Cabecera -->
+    <section style="background: #ffffff; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h2 style="font-size: 38px; margin-bottom: 10px;">
+            Relación entre gasto en I+D e investigadores
+        </h2>
+
+        <p style="font-size: 18px; color: #555; line-height: 1.6;">
+            Este apartado analiza si existe relación entre el gasto total en I+D y el número de investigadores
+            en distintos países europeos.
+        </p>
+
+    </section>
+
+    <!-- Gráfico -->
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Gráfico interactivo
+        </h3>
+
+        <div style="width: 100%; max-width: 950px; margin: auto; height: 500px;">
+            <canvas id="graficoRelacion"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Interpretación -->
+    <section style="background: #f8f9fa; margin-top: 30px; padding: 30px; border-radius: 18px; border-left: 6px solid #fd7e14;">
+
+        <h3 style="font-size: 28px; margin-bottom: 15px;">
+            Interpretación de los resultados
+        </h3>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            El gráfico representa en el eje horizontal el gasto total en I+D y en el eje vertical el número de
+            investigadores. Cada punto corresponde a un país, por lo que permite comparar visualmente si los países
+            que más invierten también cuentan con más personal investigador.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            En general, se observa una tendencia positiva: los países con mayor gasto en I+D suelen presentar también
+            un mayor número de investigadores. España destaca especialmente por concentrar un número elevado de
+            investigadores, mientras que Portugal y Polonia también muestran cifras importantes de personal.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            Sin embargo, la relación no es totalmente proporcional. Algunos países tienen un gasto alto pero menos
+            investigadores, y otros presentan una cantidad considerable de personal investigador con un gasto más
+            moderado. Esto demuestra que, además de la inversión económica, influyen otros factores como la estructura
+            del sistema científico, las políticas públicas y la capacidad de atraer talento investigador.
+        </p>
+
+    </section>
+
+    <!-- Tabla -->
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Tabla de datos
+        </h3>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 17px;">
+
+            <tr style="background: #fd7e14; color: white;">
+                <th style="padding: 12px; text-align: left;">País</th>
+                <th style="padding: 12px; text-align: left;">Gasto total en I+D</th>
+                <th style="padding: 12px; text-align: left;">Número de investigadores</th>
+            </tr>
+
+            {% for fila in filas %}
+            <tr style="border-bottom: 1px solid #ddd;">
+
+                <td style="padding: 12px;">
+                    {{ fila.pais }}
+                </td>
+
+                <td style="padding: 12px;">
+                    {{ fila.gasto }}
+                </td>
+
+                <td style="padding: 12px;">
+                    {{ fila.personal }}
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const paises = {{ paises|safe }};
+    const gastos = {{ gastos|safe }};
+    const personal = {{ personal|safe }};
+
+    const puntos = gastos.map((gasto, i) => ({
+        x: gasto,
+        y: personal[i],
+        pais: paises[i]
+    }));
+
+    const ctx = document.getElementById('graficoRelacion');
+
+    new Chart(ctx, {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Relación gasto-investigadores',
+                data: puntos,
+                backgroundColor: 'darkorange',
+                borderColor: 'darkorange',
+                pointRadius: 7,
+                pointHoverRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            aspectRatio: 1.8,
+
+            plugins: {
+
+                title: {
+                    display: true,
+                    text: 'Relación entre el gasto en I+D y el número de investigadores en Europa',
+                    font: {
+                        size: 18
+                    }
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.raw.pais +
+                                   ': gasto ' + context.raw.x +
+                                   ', investigadores ' + context.raw.y;
+                        }
+                    }
+                },
+
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Gasto total en I+D'
+                    }
+                },
+
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Número de investigadores'
+                    }
+                }
+
+            }
+        }
+    });
+</script>
+
+{% endblock %}

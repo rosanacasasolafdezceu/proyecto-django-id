@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Inicio | Análisis I+D Europa</title>
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 1100px; margin: 40px auto; padding: 30px;">
+
+    <!-- Bloque principal de bienvenida -->
+    <section style="background: #ffffff; padding: 40px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h2 style="font-size: 42px; margin-bottom: 15px;">
+            Análisis de I+D e innovación en Europa
+        </h2>
+
+        <p style="font-size: 20px; line-height: 1.6; color: #333;">
+            Esta aplicación permite consultar y visualizar datos relacionados con la inversión en 
+            investigación y desarrollo, la innovación y el personal investigador en distintos países europeos.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.6; color: #555;">
+            A través del menú superior puedes acceder a diferentes apartados con rankings, gráficos y comparativas
+            que ayudan a interpretar la situación de Europa en materia de I+D.
+        </p>
+
+    </section>
+
+    <!-- Tarjetas informativas -->
+    <section style="margin-top: 35px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px;">
+
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+            <h3>Países que más invierten en I+D</h3>
+            <p>
+                Consulta el ranking de países europeos con mayor inversión total en I+D,
+                combinando inversión pública y privada.
+            </p>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+            <h3>Relación entre gasto en I+D e investigadores</h3>
+            <p>
+                Analiza si existe relación entre el gasto en I+D y el número de personas dedicadas
+                a la investigación.
+            </p>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+            <h3>Relación entre inversión en I+D e innovación</h3>
+            <p>
+                Compara la inversión en investigación y desarrollo con los indicadores de innovación
+                de cada país.
+            </p>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+            <h3>Inversión empresarial y pública en I+D</h3>
+            <p>
+                Observa las diferencias entre la inversión realizada por empresas y la inversión pública
+                en I+D.
+            </p>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 25px; border-radius: 15px;">
+            <h3>Países con más personal en I+D</h3>
+            <p>
+                Descubre qué países europeos concentran una mayor cantidad de investigadores
+                y personal dedicado a actividades de investigación y desarrollo.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 1200px; margin: 40px auto; padding: 30px;">
+
+    <section style="background: #ffffff; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+        <h2 style="font-size: 38px; margin-bottom: 10px;">
+            Relación entre inversión en I+D y nivel de innovación
+        </h2>
+
+        <p style="font-size: 18px; color: #555; line-height: 1.6;">
+            Esta página analiza si existe relación entre la inversión total en investigación y desarrollo
+            y el nivel medio de innovación de los países europeos.
+        </p>
+    </section>
+
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Gráfico interactivo
+        </h3>
+
+        <div style="width: 100%; max-width: 950px; margin: auto;">
+            <canvas id="graficoInnovacion"></canvas>
+        </div>
+    </section>
+
+    <section style="background: #f8f9fa; margin-top: 30px; padding: 30px; border-radius: 18px; border-left: 6px solid #198754;">
+        <h3 style="font-size: 28px; margin-bottom: 15px;">
+            Interpretación de los resultados
+        </h3>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            El gráfico compara la inversión total en I+D con el nivel medio de innovación. En general,
+            se aprecia una relación positiva moderada: muchos países con mayor inversión tienden a presentar
+            mejores resultados de innovación.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            Sin embargo, la relación no es perfecta. Algunos países, como Alemania, muestran una inversión muy alta,
+            pero un nivel medio de innovación más bajo que otros países con menor inversión. En cambio, Reino Unido
+            o Chipre aparecen con niveles de innovación muy elevados pese a no situarse entre los países con mayor
+            inversión total.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            Esto indica que la innovación no depende únicamente del dinero invertido en I+D. También influyen otros
+            factores, como la eficiencia del sistema investigador, la colaboración entre empresas y universidades,
+            la transferencia tecnológica, la formación del capital humano y las políticas de apoyo a la innovación.
+        </p>
+    </section>
+
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Datos utilizados
+        </h3>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 17px;">
+            <thead>
+                <tr style="background: #198754; color: white;">
+                    <th style="padding: 12px; text-align: left;">País</th>
+                    <th style="padding: 12px; text-align: left;">Inversión total en I+D</th>
+                    <th style="padding: 12px; text-align: left;">Nivel medio de innovación</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fila in filas %}
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 12px;">{{ fila.pais }}</td>
+                    <td style="padding: 12px;">{{ fila.inversion }}</td>
+                    <td style="padding: 12px;">{{ fila.innovacion }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const paises = {{ paises|safe }};
+    const inversion = {{ inversion|safe }};
+    const innovacion = {{ innovacion|safe }};
+
+    const datos = paises.map((pais, i) => ({
+        x: inversion[i],
+        y: innovacion[i],
+        pais: pais
+    }));
+
+    new Chart(document.getElementById('graficoInnovacion'), {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Países europeos',
+                data: datos,
+                backgroundColor: 'seagreen',
+                borderColor: 'seagreen',
+                pointRadius: 7,
+                pointHoverRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            aspectRatio: 1.8,
+
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.raw.pais +
+                                   ': inversión ' + context.raw.x +
+                                   ', innovación ' + context.raw.y;
+                        }
+                    }
+                },
+                title: {
+                    display: true,
+                    text: 'Relación entre inversión en I+D y nivel de innovación en Europa',
+                    font: {
+                        size: 18
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Inversión total en I+D'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Nivel medio de innovación'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

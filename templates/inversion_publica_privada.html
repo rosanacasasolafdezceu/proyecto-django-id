@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="max-width: 1200px; margin: 40px auto; padding: 30px;">
+
+    <!-- Cabecera -->
+    <section style="background: #ffffff; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h2 style="font-size: 38px; margin-bottom: 10px;">
+            Diferencia entre inversión empresarial y pública en I+D
+        </h2>
+
+        <p style="font-size: 18px; color: #555; line-height: 1.6;">
+            Este análisis compara la inversión empresarial y la inversión pública en investigación
+            y desarrollo en distintos países.
+        </p>
+
+    </section>
+
+    <!-- Gráfico -->
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Comparativa de inversión
+        </h3>
+
+        <div style="width: 100%; max-width: 1050px; margin: auto;">
+            <canvas id="graficoBarras"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Interpretación -->
+    <section style="background: #f8f9fa; margin-top: 30px; padding: 30px; border-radius: 18px; border-left: 6px solid #0dcaf0;">
+
+        <h3 style="font-size: 28px; margin-bottom: 15px;">
+            Interpretación de los resultados
+        </h3>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            El gráfico permite comparar la inversión realizada por las empresas y la inversión pública
+            en actividades de investigación y desarrollo. En la mayoría de países analizados se observa
+            que la inversión empresarial es superior a la inversión pública.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            Corea del Sur, Japón y Estados Unidos destacan especialmente por presentar una diferencia muy elevada
+            a favor de la inversión empresarial, lo que refleja una fuerte implicación del sector privado en la
+            financiación de la innovación y del desarrollo tecnológico.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            En cambio, países como Alemania, Dinamarca o Islandia muestran valores mucho más equilibrados entre
+            inversión pública y empresarial. Incluso en algunos casos, como Islandia, la inversión pública supera
+            ligeramente a la empresarial.
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.7; color: #333;">
+            Estos resultados reflejan que los modelos de financiación de la I+D varían según el país y dependen
+            de factores como la estructura económica, el peso de las empresas tecnológicas y las políticas públicas
+            de apoyo a la investigación.
+        </p>
+
+    </section>
+
+    <!-- Tabla -->
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Datos utilizados
+        </h3>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 17px;">
+
+            <thead>
+                <tr style="background: #0dcaf0; color: white;">
+                    <th style="padding: 12px; text-align: left;">País</th>
+                    <th style="padding: 12px; text-align: left;">Inversión empresarial</th>
+                    <th style="padding: 12px; text-align: left;">Inversión pública</th>
+                    <th style="padding: 12px; text-align: left;">Diferencia</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fila in filas %}
+                <tr style="border-bottom: 1px solid #ddd;">
+
+                    <td style="padding: 12px;">
+                        {{ fila.pais }}
+                    </td>
+
+                    <td style="padding: 12px;">
+                        {{ fila.empresarial }}
+                    </td>
+
+                    <td style="padding: 12px;">
+                        {{ fila.publica }}
+                    </td>
+
+                    <td style="padding: 12px;">
+                        {{ fila.diferencia|floatformat:2 }}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const paises = {{ paises|safe }};
+    const empresarial = {{ empresarial|safe }};
+    const publica = {{ publica|safe }};
+
+    new Chart(document.getElementById('graficoBarras'), {
+
+        type: 'bar',
+
+        data: {
+            labels: paises,
+
+            datasets: [
+
+                {
+                    label: 'Inversión empresarial',
+                    data: empresarial,
+                    backgroundColor: 'rgba(13, 202, 240, 0.6)',
+                    borderColor: 'rgba(13, 202, 240, 1)',
+                    borderWidth: 1
+                },
+
+                {
+                    label: 'Inversión pública',
+                    data: publica,
+                    backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 1
+                }
+
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: true,
+            aspectRatio: 1.9,
+
+            plugins: {
+
+                title: {
+                    display: true,
+                    text: 'Diferencia entre inversión empresarial y pública en I+D',
+                    font: {
+                        size: 18
+                    }
+                },
+
+                legend: {
+                    position: 'top'
+                }
+
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        maxRotation: 45,
+                        minRotation: 45
+                    }
+                },
+
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Inversión en I+D'
+                    }
+                }
+
+            }
+
+        }
+
+    });
+</script>
+
+{% endblock %}

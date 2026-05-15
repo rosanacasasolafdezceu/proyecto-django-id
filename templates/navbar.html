@@ -45,6 +45,12 @@
                 </a>
             </li>
 
+            <li class="nav-item {% if request.path == '/evolucion-inversion-privada/' %} active {% endif %}">
+                <a class="nav-link" href="{% url 'evolucion_inversion_privada' %}">
+                    Evolución de la inversión privada
+                </a>
+            </li>
+
         </ul>
 
     </div>

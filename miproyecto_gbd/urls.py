@@ -20,4 +20,7 @@ urlpatterns = [
 
     # Personal investigador en I+D
     path('personal-id/', views.personal_id, name='personal_id'),
+
+    # Evolución de la inversión privada por país
+    path('evolucion-inversion-privada/', views.evolucion_inversion_privada, name='evolucion_inversion_privada'),
 ]

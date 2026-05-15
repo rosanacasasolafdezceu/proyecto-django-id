@@ -11,8 +11,40 @@
 
         <p style="font-size: 18px; color: #555; line-height: 1.6;">
             Este análisis muestra los países europeos con mayor número de investigadores y personal dedicado
-            a actividades de investigación y desarrollo.
+            a actividades de investigación y desarrollo para el año seleccionado.
         </p>
+    </section>
+
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Selecciona el año
+        </h3>
+
+        <form method="get" action="{% url 'personal_id' %}" style="margin-bottom: 25px;">
+
+            <label for="anio" style="font-size: 18px; margin-right: 10px;">
+                Año:
+            </label>
+
+            <select name="anio" id="anio" style="padding: 10px; font-size: 17px; border-radius: 8px; border: 1px solid #ccc;">
+                {% for anio in anios %}
+                    <option value="{{ anio }}" {% if anio == anio_seleccionado %}selected{% endif %}>
+                        {{ anio }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" style="padding: 10px 18px; font-size: 17px; border-radius: 8px; border: none; background: #6f42c1; color: white; margin-left: 10px; cursor: pointer;">
+                Ver ranking
+            </button>
+
+        </form>
+
+        <p style="font-size: 17px; color: #555;">
+            Año seleccionado: <strong>{{ anio_seleccionado }}</strong>
+        </p>
+
     </section>
 
     <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
@@ -31,21 +63,19 @@
         </h3>
 
         <p style="font-size: 18px; line-height: 1.7; color: #333;">
-            El gráfico muestra los países con mayor número total de investigadores y personal dedicado a I+D.
-            España ocupa la primera posición, seguida de Portugal y Polonia, lo que indica una mayor concentración
-            de personal investigador en estos países dentro del conjunto analizado.
+            El gráfico muestra, para el año <strong>{{ anio_seleccionado }}</strong>, los países con mayor número
+            de investigadores y personal dedicado a I+D dentro del conjunto de datos analizado.
         </p>
 
         <p style="font-size: 18px; line-height: 1.7; color: #333;">
-            A partir del cuarto puesto se observa una diferencia considerable respecto a los tres primeros países.
-            Czechia, Hungary, Slovakia, Greece y Slovenia presentan cifras más moderadas, aunque siguen manteniendo
-            una presencia relevante de personal vinculado a la investigación y el desarrollo.
+            Este indicador permite identificar qué países concentran más recursos humanos vinculados a la actividad
+            investigadora. El personal investigador es una pieza clave para generar conocimiento, desarrollar nuevos
+            productos, impulsar la innovación y fortalecer la competitividad científica y tecnológica.
         </p>
 
         <p style="font-size: 18px; line-height: 1.7; color: #333;">
-            Estos resultados permiten identificar qué países concentran más recursos humanos dedicados a la actividad
-            investigadora. Este indicador es importante porque el personal investigador constituye una pieza clave
-            para generar conocimiento, impulsar la innovación y fortalecer la competitividad científica y tecnológica.
+            Los resultados pueden variar según el año seleccionado, lo que permite observar la evolución de la
+            concentración de personal en I+D y detectar cambios en la capacidad investigadora de los países.
         </p>
     </section>
 
@@ -58,7 +88,7 @@
             <thead>
                 <tr style="background: #6f42c1; color: white;">
                     <th style="padding: 12px; text-align: left;">País</th>
-                    <th style="padding: 12px; text-align: left;">Total de personal en I+D</th>
+                    <th style="padding: 12px; text-align: left;">Personal en I+D</th>
                 </tr>
             </thead>
 
@@ -80,13 +110,14 @@
 <script>
     const paises = {{ paises|safe }};
     const personal = {{ personal|safe }};
+    const anioSeleccionado = {{ anio_seleccionado }};
 
     new Chart(document.getElementById('graficoPersonal'), {
         type: 'bar',
         data: {
             labels: paises,
             datasets: [{
-                label: 'Número total de investigadores',
+                label: 'Personal en I+D',
                 data: personal,
                 backgroundColor: 'rgba(111, 66, 193, 0.55)',
                 borderColor: 'rgba(111, 66, 193, 1)',
@@ -102,7 +133,7 @@
             plugins: {
                 title: {
                     display: true,
-                    text: 'Países europeos con mayor concentración de personal en I+D',
+                    text: 'Países europeos con mayor concentración de personal en I+D (' + anioSeleccionado + ')',
                     font: {
                         size: 18
                     }
@@ -116,7 +147,7 @@
                 x: {
                     title: {
                         display: true,
-                        text: 'Número total de investigadores'
+                        text: 'Personal en I+D'
                     }
                 },
                 y: {

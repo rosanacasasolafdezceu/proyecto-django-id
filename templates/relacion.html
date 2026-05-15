@@ -4,21 +4,50 @@
 
 <div style="max-width: 1200px; margin: 40px auto; padding: 30px;">
 
-    <!-- Cabecera -->
     <section style="background: #ffffff; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
 
         <h2 style="font-size: 38px; margin-bottom: 10px;">
-            Relación entre gasto en I+D e investigadores
+            Relación entre inversión en I+D e investigadores
         </h2>
 
         <p style="font-size: 18px; color: #555; line-height: 1.6;">
-            Este apartado analiza si existe relación entre el gasto total en I+D y el número de investigadores
-            en distintos países europeos.
+            Este apartado analiza la relación entre la inversión total en I+D y el número de investigadores
+            en distintos países europeos. La inversión total se calcula sumando la inversión pública y la inversión
+            privada en I+D, ambas expresadas como porcentaje del PIB.
         </p>
 
     </section>
 
-    <!-- Gráfico -->
+    <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+
+        <h3 style="font-size: 28px; margin-bottom: 20px;">
+            Selecciona el año
+        </h3>
+
+        <form method="get" action="{% url 'relacion' %}" style="margin-bottom: 25px;">
+            <label for="anio" style="font-size: 18px; margin-right: 10px;">
+                Año:
+            </label>
+
+            <select name="anio" id="anio" style="padding: 10px; font-size: 17px; border-radius: 8px; border: 1px solid #ccc;">
+                {% for anio in anios %}
+                    <option value="{{ anio }}" {% if anio == anio_seleccionado %}selected{% endif %}>
+                        {{ anio }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" style="padding: 10px 18px; font-size: 17px; border-radius: 8px; border: none; background: #fd7e14; color: white; margin-left: 10px; cursor: pointer;">
+                Ver gráfico
+            </button>
+        </form>
+
+        <p style="font-size: 17px; color: #555;">
+            Año seleccionado: <strong>{{ anio_seleccionado }}</strong>
+        </p>
+
+    </section>
+
     <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
 
         <h3 style="font-size: 28px; margin-bottom: 20px;">
@@ -31,7 +60,6 @@
 
     </section>
 
-    <!-- Interpretación -->
     <section style="background: #f8f9fa; margin-top: 30px; padding: 30px; border-radius: 18px; border-left: 6px solid #fd7e14;">
 
         <h3 style="font-size: 28px; margin-bottom: 15px;">
@@ -39,27 +67,26 @@
         </h3>
 
         <p style="font-size: 18px; line-height: 1.7; color: #333;">
-            El gráfico representa en el eje horizontal el gasto total en I+D y en el eje vertical el número de
-            investigadores. Cada punto corresponde a un país, por lo que permite comparar visualmente si los países
-            que más invierten también cuentan con más personal investigador.
+            El gráfico representa, para el año <strong>{{ anio_seleccionado }}</strong>, la relación entre la inversión
+            total en I+D y el número de investigadores de cada país. En el eje horizontal aparece la inversión total
+            en I+D como porcentaje del PIB, mientras que en el eje vertical se muestra el personal investigador.
         </p>
 
         <p style="font-size: 18px; line-height: 1.7; color: #333;">
-            En general, se observa una tendencia positiva: los países con mayor gasto en I+D suelen presentar también
-            un mayor número de investigadores. España destaca especialmente por concentrar un número elevado de
-            investigadores, mientras que Portugal y Polonia también muestran cifras importantes de personal.
+            Al estar la inversión expresada en porcentaje del PIB, el gráfico no muestra cuánto dinero invierte cada
+            país en términos absolutos, sino el esfuerzo relativo que realiza respecto al tamaño de su economía.
+            Esto permite comparar países grandes y pequeños de forma más equilibrada.
         </p>
 
         <p style="font-size: 18px; line-height: 1.7; color: #333;">
-            Sin embargo, la relación no es totalmente proporcional. Algunos países tienen un gasto alto pero menos
-            investigadores, y otros presentan una cantidad considerable de personal investigador con un gasto más
-            moderado. Esto demuestra que, además de la inversión económica, influyen otros factores como la estructura
-            del sistema científico, las políticas públicas y la capacidad de atraer talento investigador.
+            En general, se puede observar si los países que dedican una mayor proporción de su PIB a I+D también
+            concentran más personal investigador. Aun así, la relación no tiene por qué ser totalmente proporcional,
+            ya que también influyen otros factores como la estructura del sistema científico, las políticas públicas,
+            el tamaño de la población y la capacidad de atraer talento.
         </p>
 
     </section>
 
-    <!-- Tabla -->
     <section style="background: #ffffff; margin-top: 30px; padding: 35px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
 
         <h3 style="font-size: 28px; margin-bottom: 20px;">
@@ -70,7 +97,7 @@
 
             <tr style="background: #fd7e14; color: white;">
                 <th style="padding: 12px; text-align: left;">País</th>
-                <th style="padding: 12px; text-align: left;">Gasto total en I+D</th>
+                <th style="padding: 12px; text-align: left;">Inversión total en I+D (% del PIB)</th>
                 <th style="padding: 12px; text-align: left;">Número de investigadores</th>
             </tr>
 
@@ -104,6 +131,7 @@
     const paises = {{ paises|safe }};
     const gastos = {{ gastos|safe }};
     const personal = {{ personal|safe }};
+    const anioSeleccionado = {{ anio_seleccionado }};
 
     const puntos = gastos.map((gasto, i) => ({
         x: gasto,
@@ -117,7 +145,7 @@
         type: 'scatter',
         data: {
             datasets: [{
-                label: 'Relación gasto-investigadores',
+                label: 'Inversión en I+D e investigadores',
                 data: puntos,
                 backgroundColor: 'darkorange',
                 borderColor: 'darkorange',
@@ -134,7 +162,7 @@
 
                 title: {
                     display: true,
-                    text: 'Relación entre el gasto en I+D y el número de investigadores en Europa',
+                    text: 'Relación entre inversión en I+D e investigadores en Europa (' + anioSeleccionado + ')',
                     font: {
                         size: 18
                     }
@@ -144,7 +172,7 @@
                     callbacks: {
                         label: function(context) {
                             return context.raw.pais +
-                                   ': gasto ' + context.raw.x +
+                                   ': inversión ' + context.raw.x + '% del PIB' +
                                    ', investigadores ' + context.raw.y;
                         }
                     }
@@ -160,7 +188,7 @@
                 x: {
                     title: {
                         display: true,
-                        text: 'Gasto total en I+D'
+                        text: 'Inversión total en I+D (% del PIB)'
                     }
                 },
 
